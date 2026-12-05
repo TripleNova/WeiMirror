@@ -70,9 +70,9 @@ static class StudioLogicQA
             checkTheme("{\"Language\":\"en\"}",22631,"fluent",false,1);
             checkTheme("{\"Design\":\"unknown\",\"DesignManuallySelected\":true}",22631,"fluent",false,1);
             set("AudioBuffer",400);set("VideoBitrate",999);set("Width",99999);set("Seed","bad");settingsType.GetMethod("Validate").Invoke(settings,null);
-            Check((int)get("AudioBuffer")==200&&(int)get("VideoBitrate")==100&&(int)get("Width")==3840&&(int)get("Height")==2160&&(string)get("Seed")=="#6750A4","settings validation migrates out-of-range sizes to the largest resolution preset");
+            Check((int)get("AudioBuffer")==200&&(int)get("VideoBitrate")==100&&(int)get("Width")==7680&&(string)get("Seed")=="#6750A4","settings validation bounds custom sizes without replacing the aspect ratio");
             set("Width",1100);set("Height",2400);settingsType.GetMethod("Validate").Invoke(settings,null);
-            Check((int)get("Width")==2560&&(int)get("Height")==1440,"a saved nonstandard portrait size migrates to the closest preset");
+            Check((int)get("Width")==1100&&(int)get("Height")==2400,"a saved custom portrait resolution is preserved");
             var airPlayProfile=settingsType.GetMethod("AirPlayDisplayProfile",Flags);
             Check(airPlayProfile!=null,"AirPlay has an explicit compatibility policy for automatic resolution");
             set("NativeResolution",true);set("Fps",60);
@@ -82,7 +82,7 @@ static class StudioLogicQA
             set("Fps",30);profile=airPlayProfile.Invoke(settings,null);
             Check(field("Width")==1280&&field("Height")==720&&field("Fps")==30,"automatic AirPlay honors 30 fps through the supported 720p30 profile");
             set("NativeResolution",false);profile=airPlayProfile.Invoke(settings,null);
-            Check(field("Width")==2560&&field("Height")==1440&&field("Fps")==30,"manually selected 2K and fps reach the AirPlay profile");
+            Check(field("Width")==1100&&field("Height")==2400&&field("Fps")==30,"custom portrait dimensions and fps reach the AirPlay profile");
             set("Serial","malicious\" serial");
             try {Call(android,"BuildArguments",settings);throw new Exception("invalid serial was accepted");}catch(TargetInvocationException e){Check(e.InnerException is ArgumentException,"launch refuses invalid selected devices");}
             Console.WriteLine(count+" Studio logic checks passed");return 0;

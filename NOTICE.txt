@@ -27,3 +27,6 @@ https://github.com/RayrenSX/iPhoneMirror/blob/v1.8.3/THIRD_PARTY_NOTICES.md
 https://github.com/RayrenSX/iPhoneMirror/blob/v1.8.3/third_party/airplay-server/SOURCE.md
 
 上游发行包内的 LICENSE、THIRD_PARTY_NOTICES.md、licenses 和 Wireless/licenses 随对应组件保留。AirPlay、iPad 和 iPhone 为 Apple 的商标。WeiMirror 为独立开发项目。
+
+本地 UX 修改使用 Material 3 图标。9 个 SVG 从用户的 Figma M3 Design Kit 导出，另外 19 个使用 Google 官方 Material Symbols Outlined。完整来源、固定提交和 SHA-256 见 ui/icons/sources.json，Apache-2.0 许可见 ui/icons/LICENSE。
+

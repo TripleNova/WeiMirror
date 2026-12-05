@@ -9,7 +9,6 @@ namespace MirrorDesk
 {
     public sealed class StudioSettings
     {
-        static readonly int[] ResolutionWidths = { 1280, 1920, 2560, 3840 };
         public string Language { get; set; } = DefaultLanguage();
         static string DefaultLanguage()
         {
@@ -61,14 +60,8 @@ namespace MirrorDesk
             AudioBuffer = Clamp(AudioBuffer, 5, 200);
             AudioOutputBuffer = Clamp(AudioOutputBuffer, 5, 100);
             VideoBuffer = Clamp(VideoBuffer, 0, 200);
-            int edge = Math.Max(Width, Height);
-            if (edge <= 0) edge = 1920;
-            int presetWidth = ResolutionWidths[0];
-            foreach (int candidate in ResolutionWidths)
-                if (Math.Abs((long)candidate - edge) < Math.Abs((long)presetWidth - edge))
-                    presetWidth = candidate;
-            Width = presetWidth;
-            Height = presetWidth * 9 / 16;
+            Width = Clamp(Width, 320, 7680) / 2 * 2;
+            Height = Clamp(Height, 240, 4320) / 2 * 2;
             Fps = Clamp(Fps, 15, 120);
             Serial = Serial ?? "";
             RecordPath = RecordPath ?? "";

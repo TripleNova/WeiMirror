@@ -46,7 +46,7 @@ static class StudioNativeQA
                     Check((bool)type.GetField("ready",Flags).GetValue(form),"native WebView2 shell loads its embedded offline UI");
                     Check((await Script(core,"location.origin"))=="\"https://weimirror.local\"","native bridge is restricted to the app's local origin");
                     Check((await Script(core,"document.querySelectorAll('.page').length"))=="5","five functional navigation destinations are present");
-                    Check((await Script(core,"document.querySelector('#version-number').textContent"))=="\"2.0.1\"","embedded workbench reports the release assembly version");
+                    Check((await Script(core,"document.querySelector('#version-number').textContent"))=="\"2.0.2\"","embedded workbench reports the release assembly version");
                     if(verifyRestart) {
                         Check(await Script(core,"window.WeiMirrorUI.settings.DesignManuallySelected && document.body.dataset.design === 'glass'")=="true",
                             "a new process restores the previously chosen manual theme");
@@ -63,6 +63,10 @@ static class StudioNativeQA
                     Check((await Script(core,"document.querySelector('#version [data-i18n=releaseEdition]').textContent"))=="\"正式版\"","Chinese edition reads 正式版");
                     Check((await Script(core,"!document.querySelector('#portable-version').classList.contains('hidden')"))=="true","portable edition retains its own indicator");
                     await Capture(core,Path.Combine(output,"native-windows-auto.png"));
+                    await Script(core,"document.querySelector('button[data-design=material]').click(); window.WeiMirrorUI.navigate('home');");
+                    await Task.Delay(450);
+                    Check(await Script(core,"document.body.dataset.design")=="\"material\"","Material 3 loads in the real native desktop renderer");
+                    await Capture(core,Path.Combine(output,"native-material-workspace.png"));
                     await Script(core,"window.WeiMirrorUI.navigate('appearance'); document.querySelector('button[data-design=glass]').click(); document.querySelector('#language').click();");
                     await Task.Delay(1200);
                     Check((await Script(core,"document.body.dataset.design"))=="\"glass\"","glass style switches in the actual desktop renderer");
@@ -76,6 +80,17 @@ static class StudioNativeQA
                     await Script(core,"window.chrome.webview.postMessage({action:'unknown-test-action'})");
                     await Task.Delay(200);
                     Check((await Script(core,"document.querySelector('#toast').classList.contains('show')"))=="true","unknown bridge commands are rejected and surfaced safely");
+                    var nativeSettings = type.GetField("settings",Flags).GetValue(form);
+                    var platformProperty = nativeSettings.GetType().GetProperty("Platform");
+                    string originalPlatform = (string)platformProperty.GetValue(nativeSettings,null);
+                    type.GetField("listening",Flags).SetValue(form,true);
+                    try {
+                        await Script(core,"window.chrome.webview.postMessage({action:'save',settings:{...window.WeiMirrorUI.settings,Platform:window.WeiMirrorUI.settings.Platform==='apple'?'android':'apple'}})");
+                        await Task.Delay(350);
+                        Check((bool)type.GetField("listening",Flags).GetValue(form),"native settings guard preserves an active listener when a stale client switches platform");
+                        var retained = type.GetField("settings",Flags).GetValue(form);
+                        Check((string)platformProperty.GetValue(retained,null)==originalPlatform,"native settings guard retains the original connection platform");
+                    } finally { type.GetField("listening",Flags).SetValue(form,false); }
                     if(args.Length>3) {
                         using(var panel=new Panel { Width=96,Height=96,Left=0,Top=0 }) {
                             form.Controls.Add(panel);panel.BringToFront();

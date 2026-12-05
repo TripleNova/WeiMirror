@@ -28,6 +28,7 @@ foreach($arch in @('x64','x86','arm')) {
     Copy-Item -LiteralPath (Join-Path $Dependencies 'webview2\LICENSE.txt') -Destination (Join-Path $licenses 'WebView2-LICENSE.txt') -Force
     Copy-Item -LiteralPath (Join-Path $Dependencies 'webview2\NOTICE.txt') -Destination (Join-Path $licenses 'WebView2-NOTICE.txt') -Force
     Copy-Item -LiteralPath (Join-Path $project 'ui\vendor\material\LICENSE') -Destination (Join-Path $licenses 'Material-Color-Utilities-LICENSE.txt') -Force
+    Copy-Item -LiteralPath (Join-Path $project 'ui\icons\LICENSE') -Destination (Join-Path $licenses 'Material-Symbols-LICENSE.txt') -Force
     Copy-Item -LiteralPath (Join-Path $project 'native\LICENSE') -Destination (Join-Path $licenses 'Apple-Core-GPL-3.0.txt') -Force
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Third-Party-Sources.txt') -Destination $licenses -Force
     Copy-Item -LiteralPath $bootstrapper -Destination $source -Force

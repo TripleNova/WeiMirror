@@ -145,7 +145,10 @@ namespace MirrorDesk
                     var next=ReadStudioSettings(data["settings"]);
                     if(busy) { Send("error",T("当前操作完成后再更改设置。","Wait for the current operation before changing settings.")); return; }
                     bool changed=next.Platform!=settings.Platform || next.Transport!=settings.Transport;
-                    if(changed && (streaming||listening||reconnecting||android.Running)) await Stop();
+                    if(changed && (streaming||listening||reconnecting||android.Running)) {
+                        Send("connectionPreference",new { platform=settings.Platform,transport=settings.Transport,serial=settings.Serial });
+                        throw new InvalidOperationException(T("请先停止当前投屏，再切换设备平台或连接方式。","Stop the current session before changing platform or connection."));
+                    }
                     bool audioChanged=next.PlayAudio!=settings.PlayAudio;
                     next.Design=settings.Design;
                     next.DesignManuallySelected=settings.DesignManuallySelected;

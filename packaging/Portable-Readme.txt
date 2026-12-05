@@ -1,4 +1,4 @@
-WeiMirror Studio 2.0.1 / 微映投屏工作台
+WeiMirror Studio 2.0.2 / 微映投屏工作台
 
 简体中文
 请完整解压 portable ZIP，在解压目录运行 WeiMirror.exe，保留 scrcpy、engine 和 DLL 文件。

@@ -8,9 +8,9 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("微映 · WeiMirror")]
 [assembly: AssemblyProduct("WeiMirror")]
 [assembly: AssemblyDescription("Android、iPhone 与 iPad 的投屏工作台")]
-[assembly: AssemblyVersion("2.0.1.0")]
-[assembly: AssemblyFileVersion("2.0.1.0")]
-[assembly: AssemblyInformationalVersion("2.0.1")]
+[assembly: AssemblyVersion("2.0.2.0")]
+[assembly: AssemblyFileVersion("2.0.2.0")]
+[assembly: AssemblyInformationalVersion("2.0.2")]
 
 namespace MirrorDesk
 {

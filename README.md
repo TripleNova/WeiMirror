@@ -1,8 +1,8 @@
 # 微映 WeiMirror Studio
 
-**2.0.1 正式版** 是 Windows 上面向 Android、iPhone 和 iPad 的本地投屏工作台，提供简体中文与 English，以及 Windows 10、Windows 11、Material 3 和液态玻璃四种外观。
+**2.0.2 正式版** 是 Windows 上面向 Android、iPhone 和 iPad 的本地投屏工作台，提供简体中文与 English，以及 Windows 10、Windows 11、Material 3 和液态玻璃四种外观。
 
-[English](README.en.md) · [下载 2.0.1](https://github.com/TripleNova/WeiMirror/releases/tag/v2.0.1) · [快速开始](docs/QUICKSTART.md) · [问题反馈](https://github.com/TripleNova/WeiMirror/issues)
+[English](README.en.md) · [下载 2.0.2](https://github.com/TripleNova/WeiMirror/releases/tag/v2.0.2) · [快速开始](docs/QUICKSTART.md) · [问题反馈](https://github.com/TripleNova/WeiMirror/issues)
 
 ![Windows 11 投屏工作台](docs/assets/windows11-light.png)
 
@@ -10,11 +10,11 @@
 
 | Windows 架构 | Inno Setup 安装版 | 解压即用便携版 |
 | --- | --- | --- |
-| x64（大多数 Intel / AMD 电脑） | [WeiMirror_setup_x64.exe](https://github.com/TripleNova/WeiMirror/releases/download/v2.0.1/WeiMirror_setup_x64.exe) | [WeiMirror_portable_x64.zip](https://github.com/TripleNova/WeiMirror/releases/download/v2.0.1/WeiMirror_portable_x64.zip) |
-| x86（32 位） | [WeiMirror_setup_x86.exe](https://github.com/TripleNova/WeiMirror/releases/download/v2.0.1/WeiMirror_setup_x86.exe) | [WeiMirror_portable_x86.zip](https://github.com/TripleNova/WeiMirror/releases/download/v2.0.1/WeiMirror_portable_x86.zip) |
-| ARM64 | [WeiMirror_setup_arm.exe](https://github.com/TripleNova/WeiMirror/releases/download/v2.0.1/WeiMirror_setup_arm.exe) | [WeiMirror_portable_arm.zip](https://github.com/TripleNova/WeiMirror/releases/download/v2.0.1/WeiMirror_portable_arm.zip) |
+| x64（大多数 Intel / AMD 电脑） | [WeiMirror_setup_x64.exe](https://github.com/TripleNova/WeiMirror/releases/download/v2.0.2/WeiMirror_setup_x64.exe) | [WeiMirror_portable_x64.zip](https://github.com/TripleNova/WeiMirror/releases/download/v2.0.2/WeiMirror_portable_x64.zip) |
+| x86（32 位） | [WeiMirror_setup_x86.exe](https://github.com/TripleNova/WeiMirror/releases/download/v2.0.2/WeiMirror_setup_x86.exe) | [WeiMirror_portable_x86.zip](https://github.com/TripleNova/WeiMirror/releases/download/v2.0.2/WeiMirror_portable_x86.zip) |
+| ARM64 | [WeiMirror_setup_arm.exe](https://github.com/TripleNova/WeiMirror/releases/download/v2.0.2/WeiMirror_setup_arm.exe) | [WeiMirror_portable_arm.zip](https://github.com/TripleNova/WeiMirror/releases/download/v2.0.2/WeiMirror_portable_arm.zip) |
 
-[完整构建源码](https://github.com/TripleNova/WeiMirror/archive/refs/tags/v2.0.1.zip) · [SHA-256 校验清单](https://github.com/TripleNova/WeiMirror/releases/tag/v2.0.1) · [本版验证记录与限制](https://github.com/TripleNova/WeiMirror/releases/tag/v2.0.1)
+[完整构建源码](https://github.com/TripleNova/WeiMirror/archive/refs/tags/v2.0.2.zip) · [SHA-256 校验清单](https://github.com/TripleNova/WeiMirror/releases/tag/v2.0.2) · [本版验证记录与限制](https://github.com/TripleNova/WeiMirror/releases/tag/v2.0.2)
 
 音视频缓冲策略已经修改并经过队列测试，**尚未测得真实手机到有线耳机的端到端延迟**。请勿将界面里的 20 ms 缓冲理解为总延迟。
 

@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 const project=path.resolve(process.argv[2]||'.');
 const output=path.resolve(process.argv[3]||path.join(project,'work','studio-ui-qa'));
@@ -25,12 +26,24 @@ try{
   const missing=await page.evaluate(()=>[...document.querySelectorAll('[data-i18n]')].map(e=>e.dataset.i18n).filter(k=>!window.WeiMirrorUI.en[k]));
   assert.deepEqual(missing,[],'all visible UI strings have an English translation');checks++;
   const base=await page.evaluate(()=>window.WeiMirrorUI.settings);
+  const iconSources=JSON.parse(await fs.readFile(path.join(root,'icons','sources.json'),'utf8').then(text=>text.replace(/^\uFEFF/,'')));
+  assert.equal(iconSources.filter(icon=>icon.source==='Figma Material 3 Design Kit').length,9);
+  for(const entry of iconSources){
+    const bytes=await fs.readFile(path.join(root,'icons',entry.alias+'.svg'));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.sha256,'downloaded icon stays byte-identical to its source');
+  }
+  assert.ok(await page.locator('[data-material-icon]').count()>10);
+  assert.ok(await page.locator('[data-material-icon]').evaluateAll(nodes=>nodes.every(node=>{
+    const style=getComputedStyle(node);
+    return style.maskImage.includes('/icons/') && style.width==='24px' && style.height==='24px';
+  })),'material assets render from offline files at their native 24px size');
+  checks+=iconSources.length+3;
   const designs=['material','glass','fluent','windows10'];
   const tile=design=>page.locator(`button.design-choice[data-design="${design}"]`);
   const surfaces={light:new Set(),dark:new Set()};
   assert.equal(await page.locator('button.design-choice').count(),designs.length,'all four designs are available');checks++;
   for(const design of designs)for(const language of ['zh-CN','en'])for(const dark of ['light','dark']){
-    await page.evaluate(({base,design,language,dark})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Language:language,ColorMode:dark,Design:design,DesignManuallySelected:false,Motion:false},version:'2.0.1',androidAvailable:true,appleAvailable:true,componentsReady:false}}),{base,design,language,dark});
+    await page.evaluate(({base,design,language,dark})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Language:language,ColorMode:dark,Design:design,DesignManuallySelected:false,Motion:false},version:'2.0.2',androidAvailable:true,appleAvailable:true,componentsReady:false}}),{base,design,language,dark});
     assert.equal(await page.locator('body').getAttribute('data-design'),design);
     assert.equal(await page.locator('body').getAttribute('data-dark'),String(dark==='dark'));
     assert.equal(await tile(design).getAttribute('aria-pressed'),'true');checks+=3;
@@ -211,17 +224,23 @@ try{
   await page.emulateMedia({reducedMotion:'reduce'});
   assert.ok(['none','0px'].includes(await preview.evaluate(el=>getComputedStyle(el).translate)),'reduced motion keeps the hovered preview stationary');checks++;
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.evaluate(({base})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Language:'en',Design:'material',ColorMode:'light'},version:'2.0.1',androidAvailable:true,appleAvailable:true,componentsReady:false}}),{base});
+  await page.evaluate(({base})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Language:'en',Design:'material',ColorMode:'light'},version:'2.0.2',androidAvailable:true,appleAvailable:true,componentsReady:false}}),{base});
   await page.locator('[data-route=media]').click();
   const resolution=page.locator('#resolution-preset');
   assert.equal(await resolution.count(),1,'resolution is a single preset control');checks++;
-  assert.deepEqual(await resolution.locator('option').allTextContents(),['720p','1080p','2K (1440p)','4K (2160p)']);checks++;
+  assert.deepEqual(await resolution.locator('option').allTextContents(),['720p','1080p','2K (1440p)','4K (2160p)','Custom']);checks++;
   assert.equal(await page.locator('#width,#height').count(),0);checks++;
   assert.ok(await resolution.isDisabled(),'automatic resolution disables manual presets');checks++;
   await page.locator('[data-setting=NativeResolution]').uncheck();
   await resolution.selectOption('1440');
   await page.waitForFunction(()=>window.bridgeMessages.some(m=>m.action==='save' && m.settings.Width===2560 && m.settings.Height===1440 && m.settings.NativeResolution===false));
   checks++;
+  await resolution.selectOption('custom');
+  await page.locator('[data-setting=Width]').fill('1600');
+  await page.locator('[data-setting=Height]').fill('1000');
+  await page.locator('[data-setting=Height]').press('Tab');
+  await page.waitForFunction(()=>window.bridgeMessages.some(m=>m.action==='save' && m.settings.Width===1600 && m.settings.Height===1000));
+  assert.ok(await page.locator('#custom-resolution').isVisible());checks++;
   await page.locator('[data-setting=NativeResolution]').check();
   assert.ok(await resolution.isDisabled());checks++;
   await page.evaluate(()=>window.WeiMirrorUI.navigate('home'));
@@ -231,6 +250,18 @@ try{
   await page.evaluate(()=>window.WeiMirrorUI.receive({kind:'devices',data:[{id:'test-device',name:'Authorized phone',state:'device'},{id:'blocked',name:'Untrusted phone',state:'unauthorized'}]}));
   assert.equal(await page.locator('#devices').inputValue(),'test-device');
   assert.ok(await page.locator('#devices option[value=blocked]').isDisabled());checks+=2;
+  await page.evaluate(()=>window.WeiMirrorUI.receive({kind:'state',data:{connected:true,busy:false,listening:false,reconnecting:false,componentsReady:true}}));
+  assert.ok(await page.locator('[data-platform=apple]').isDisabled(),'active sessions prevent an accidental platform switch');
+  assert.ok(await page.locator('#devices').isDisabled());
+  assert.equal(await page.locator('#start').getAttribute('data-intent'),'stop');
+  await page.locator('#start').click();
+  assert.equal(await page.evaluate(()=>window.bridgeMessages.at(-1).action),'stop','stopping uses the explicit stop command');
+  await page.evaluate(()=>window.WeiMirrorUI.receive({kind:'state',data:{connected:false,busy:false,listening:false,reconnecting:false}}));
+  await page.locator('#pair-address').fill('host:99999');
+  await page.locator('#pair-button').click();
+  assert.equal(await page.locator('#pair-address').evaluate(e=>e===document.activeElement),true,'invalid pairing endpoints focus the field');
+  assert.notEqual(await page.evaluate(()=>window.bridgeMessages.at(-1).action),'pair');
+  checks+=6;
   await page.locator('[data-route=appearance]').click();
   await page.locator('[data-color="#006A6A"]').click();
   assert.equal(await page.evaluate(()=>window.WeiMirrorUI.settings.Seed),'#006A6A');checks++;
@@ -268,6 +299,7 @@ try{
   await page.locator('[data-action=prepareApple]').click();
   assert.deepEqual(await page.evaluate(()=>window.bridgeMessages.find(m=>m.action==='prepareApple')),{action:'prepareApple',source:'gitcode'});checks++;
   for(const action of ['chooseAppleDownloadDirectory','openAppleDownloadDirectory']){
+    await page.evaluate(()=>window.WeiMirrorUI.receive({kind:'state',data:{busy:false}}));
     await page.locator(`[data-action=${action}]`).click();
     assert.ok(await page.evaluate(action=>window.bridgeMessages.some(m=>m.action===action),action));checks++;
   }
@@ -278,7 +310,7 @@ try{
     await page.setViewportSize({width,height:900});
     assert.ok(await page.locator('main').evaluate(el=>el.scrollWidth<=el.clientWidth+1),`component download controls fit ${width}px`);checks++;
   }
-  await page.evaluate(({base})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Platform:'apple'},version:'2.0.1',androidAvailable:true,appleAvailable:false,componentsReady:false}}),{base});
+  await page.evaluate(({base})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Platform:'apple'},version:'2.0.2',androidAvailable:true,appleAvailable:false,componentsReady:false}}),{base});
   assert.equal(await page.evaluate(()=>window.WeiMirrorUI.settings.Platform),'android');
   assert.ok(await page.locator('[data-platform=apple]').isDisabled());checks+=2;
   for(const width of [560,760,980,1440,1920]){
