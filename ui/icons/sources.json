@@ -133,66 +133,101 @@
     "alias": "code"
   },
   {
-    "source": "Figma Material 3 Design Kit",
-    "nodeId": "58001:59569",
-    "fileKey": "56x1zTUB3QRTJHmCxHHmZg",
-    "sha256": "15316bdbc9d0fad3d75197af08c8959b384e475eeb273439bd9ea5eb30f92ec2",
+    "symbol": "wifi",
+    "sha256": "dc8d418b687726a857da5e718046d410d378c829d96231149cdf358c1851396b",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
     "alias": "wifi"
   },
   {
-    "source": "Figma Material 3 Design Kit",
-    "nodeId": "54616:25417",
-    "fileKey": "56x1zTUB3QRTJHmCxHHmZg",
-    "sha256": "32ace19a4ef7775da1d4c7e11f143fe7d233232ef7e6cdef577782921f5b80e0",
+    "symbol": "play_arrow",
+    "sha256": "56b40dffbc6830b7b506f42e6f6e230189d52924bca018ae8ac8f99c4110cd85",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
     "alias": "play"
   },
   {
-    "source": "Figma Material 3 Design Kit",
-    "nodeId": "54616:25467",
-    "fileKey": "56x1zTUB3QRTJHmCxHHmZg",
-    "sha256": "78fb6643d253b32a942c6eef1d230704f49e8021ce99db9e00bebca517d1314a",
+    "symbol": "light_mode",
+    "sha256": "59f62df813e1b2c5c9db89088ea4489617f8c89d4ccd179f713b9d6938d82db5",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
     "alias": "sun"
   },
   {
-    "source": "Figma Material 3 Design Kit",
-    "nodeId": "54616:25527",
-    "fileKey": "56x1zTUB3QRTJHmCxHHmZg",
-    "sha256": "1196525204efb01a1108f908b50e3e0abe60dddabd48c9b8a35d7938fc83d39e",
+    "symbol": "language",
+    "sha256": "7bef4e741ed558c37c166b8f06c7abbc7c964e100057f6c725a7be40809113b0",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
     "alias": "globe"
   },
   {
-    "source": "Figma Material 3 Design Kit",
-    "nodeId": "54616:25481",
-    "fileKey": "56x1zTUB3QRTJHmCxHHmZg",
-    "sha256": "54ba4088bd548c8ab7af63e5a467a8c16842fd064d47a2957a2589aca8cbbdea",
+    "symbol": "folder",
+    "sha256": "79fb2fcbc1c00108eefe7f9fcff7537ea9fe812bc00e1c8cba6050cf69f3e087",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
     "alias": "folder"
   },
   {
-    "source": "Figma Material 3 Design Kit",
-    "nodeId": "54616:25491",
-    "fileKey": "56x1zTUB3QRTJHmCxHHmZg",
-    "sha256": "b8bc295b03d6ada7d77d55fef05f7ce87d683f7f3e7faed2ec37cf1ba82689de",
+    "symbol": "download",
+    "sha256": "9a9ad266a87dbd92e0d263628d31f3b73b59ab2e0a06ad6a44ac4eafe32b056d",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
     "alias": "download"
   },
   {
-    "source": "Figma Material 3 Design Kit",
-    "nodeId": "58031:80740",
-    "fileKey": "56x1zTUB3QRTJHmCxHHmZg",
-    "sha256": "5f47e62e82da09c4f1d0971a1fcdac03c9eab42f75f98d2b890c6cce8bb5398b",
+    "symbol": "image",
+    "sha256": "529a1c66444e63ab1425fbf7b354a8c6e284aee654a0fc9b05df44b9cf7c7269",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
     "alias": "image"
   },
   {
-    "source": "Figma Material 3 Design Kit",
-    "nodeId": "54616:25517",
-    "fileKey": "56x1zTUB3QRTJHmCxHHmZg",
-    "sha256": "9e75658d76bc6df7779555b6ee5e71cf2d00b5658367830dd3d92eff844d8456",
+    "symbol": "schedule",
+    "sha256": "6b6606472e4d807e4b2afc8cd667a48fa634341d44487580a7b350f8dd790170",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
     "alias": "timer"
   },
   {
-    "source": "Figma Material 3 Design Kit",
-    "nodeId": "54624:27628",
-    "fileKey": "56x1zTUB3QRTJHmCxHHmZg",
-    "sha256": "7abbca425a9db8b46769ee883d7ab1badcadab61495a51745660c151c0c80945",
+    "symbol": "archive",
+    "sha256": "3ba7422beedd4e1058ee7a3676d079eac48fc840ca2d64f50444811e8b1c37bf",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
     "alias": "box"
+  },
+  {
+    "symbol": "menu",
+    "sha256": "30f1250c0ee5bfc0c4eaf6d4f2b4c25701b84c55af69929e93a5e751084f224d",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
+    "alias": "menu"
+  },
+  {
+    "symbol": "chevron_right",
+    "sha256": "f6b777ee0ce9059b5f8eea987d813ab12c4f309ba431063153841c742e668ac0",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
+    "alias": "next"
+  },
+  {
+    "symbol": "phone_iphone",
+    "sha256": "9c4e6e46b69ab3e92483a66e423b88c398435a065be41a46aef37b9c18aafa0a",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
+    "alias": "apple"
+  },
+  {
+    "symbol": "android",
+    "sha256": "dbfcb53f0367f6f1e34195b8dd13330d97da0942bb647e57e709d73fd71439d2",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
+    "alias": "android"
+  },
+  {
+    "symbol": "arrow_downward",
+    "sha256": "480a48a9a11fcfe380851816636315f1e3b3ffc391fcd3f5f5135f6d46a62ee8",
+    "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+    "source": "Google Material Symbols",
+    "alias": "down"
   }
 ]

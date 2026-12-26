@@ -26,7 +26,7 @@ try{
   const missing=await page.evaluate(()=>[...document.querySelectorAll('[data-i18n]')].map(e=>e.dataset.i18n).filter(k=>!window.WeiMirrorUI.en[k]));
   assert.deepEqual(missing,[],'all visible UI strings have an English translation');checks++;
   const base=await page.evaluate(()=>window.WeiMirrorUI.settings);
-  await page.evaluate(base=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Design:'material',Language:'en',Motion:true},version:'2.1.1',androidAvailable:true,appleAvailable:true}}),base);
+  await page.evaluate(base=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Design:'material',Language:'en',Motion:true},version:'2.1.2',androidAvailable:true,appleAvailable:true}}),base);
   assert.ok(await page.locator('.nav-short').first().isVisible());
   await page.click('#rail-toggle');
   assert.equal(await page.getAttribute('#rail-toggle','aria-expanded'),'true');
@@ -54,7 +54,7 @@ try{
     }
   }
   const iconSources=JSON.parse(await fs.readFile(path.join(root,'icons','sources.json'),'utf8').then(text=>text.replace(/^\uFEFF/,'')));
-  assert.equal(iconSources.filter(icon=>icon.source==='Figma Material 3 Design Kit').length,9);
+  assert.equal(iconSources.filter(icon=>icon.source==='Google Material Symbols').length,33);
   for(const entry of iconSources){
     const bytes=await fs.readFile(path.join(root,'icons',entry.alias+'.svg'));
     assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.sha256,'downloaded icon stays byte-identical to its source');
@@ -65,12 +65,13 @@ try{
     return style.maskImage.includes('/icons/') && style.width==='24px' && style.height==='24px';
   })),'material assets render from offline files at their native 24px size');
   checks+=iconSources.length+3;
+  await page.mouse.move(0,0);
   const designs=['material','glass','fluent','windows10'];
   const tile=design=>page.locator(`button.design-choice[data-design="${design}"]`);
   const surfaces={light:new Set(),dark:new Set()};
   assert.equal(await page.locator('button.design-choice').count(),designs.length,'all four designs are available');checks++;
   for(const design of designs)for(const language of ['zh-CN','en'])for(const dark of ['light','dark']){
-    await page.evaluate(({base,design,language,dark})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Language:language,ColorMode:dark,Design:design,DesignManuallySelected:false,Motion:false},version:'2.1.1',androidAvailable:true,appleAvailable:true,componentsReady:false}}),{base,design,language,dark});
+    await page.evaluate(({base,design,language,dark})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Language:language,ColorMode:dark,Design:design,DesignManuallySelected:false,Motion:false},version:'2.1.2',androidAvailable:true,appleAvailable:true,componentsReady:false}}),{base,design,language,dark});
     assert.equal(await page.locator('body').getAttribute('data-design'),design);
     assert.equal(await page.locator('body').getAttribute('data-dark'),String(dark==='dark'));
     assert.equal(await tile(design).getAttribute('aria-pressed'),'true');checks+=3;
@@ -251,7 +252,7 @@ try{
   await page.emulateMedia({reducedMotion:'reduce'});
   assert.ok(['none','0px'].includes(await preview.evaluate(el=>getComputedStyle(el).translate)),'reduced motion keeps the hovered preview stationary');checks++;
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.evaluate(({base})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Language:'en',Design:'material',ColorMode:'light'},version:'2.1.1',androidAvailable:true,appleAvailable:true,componentsReady:false}}),{base});
+  await page.evaluate(({base})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Language:'en',Design:'material',ColorMode:'light'},version:'2.1.2',androidAvailable:true,appleAvailable:true,componentsReady:false}}),{base});
   await page.locator('[data-route=media]').click();
   const resolution=page.locator('#resolution-preset');
   assert.equal(await resolution.count(),1,'resolution is a single preset control');checks++;
@@ -341,7 +342,7 @@ try{
     await page.setViewportSize({width,height:900});
     assert.ok(await page.locator('main').evaluate(el=>el.scrollWidth<=el.clientWidth+1),`component download controls fit ${width}px`);checks++;
   }
-  await page.evaluate(({base})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Platform:'apple'},version:'2.1.1',androidAvailable:true,appleAvailable:false,componentsReady:false}}),{base});
+  await page.evaluate(({base})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Platform:'apple'},version:'2.1.2',androidAvailable:true,appleAvailable:false,componentsReady:false}}),{base});
   assert.equal(await page.evaluate(()=>window.WeiMirrorUI.settings.Platform),'android');
   assert.ok(await page.locator('[data-platform=apple]').isDisabled());checks+=2;
   for(const width of [560,760,980,1440,1920]){

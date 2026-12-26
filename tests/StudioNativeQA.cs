@@ -46,7 +46,7 @@ static class StudioNativeQA
                     Check((bool)type.GetField("ready",Flags).GetValue(form),"native WebView2 shell loads its embedded offline UI");
                     Check((await Script(core,"location.origin"))=="\"https://weimirror.local\"","native bridge is restricted to the app's local origin");
                     Check((await Script(core,"document.querySelectorAll('.page').length"))=="5","five functional navigation destinations are present");
-                    Check((await Script(core,"document.querySelector('#version-number').textContent"))=="\"2.1.1\"","embedded workbench reports the release assembly version");
+                    Check((await Script(core,"document.querySelector('#version-number').textContent"))=="\"2.1.2\"","embedded workbench reports the release assembly version");
                     if(verifyRestart) {
                         Check(await Script(core,"window.WeiMirrorUI.settings.DesignManuallySelected && document.body.dataset.design === 'glass'")=="true",
                             "a new process restores the previously chosen manual theme");

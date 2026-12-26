@@ -7,13 +7,10 @@ space:'YOUR WORKSPACE',workspace:'Workspace',media:'Audio & video',appearance:'A
 };
 Object.assign(en, {customResolution:'Custom',width:'Width',height:'Height'});
 const zh={};$$('[data-i18n]').forEach(el=>zh[el.dataset.i18n]=el.textContent);
-const platformMarks = {apple:'<path d="M12 7c-3-3-8-1-8 4 0 5 3 10 6 10l2-1 2 1c2 0 4-3 5-5-3-1-4-6 0-8-2-2-5-2-7-1Zm0-2c0-3 2-4 4-4 0 3-2 4-4 4Z"/>',android:'<path d="m7 4-2-2m12 2 2-2M4 12a8 8 0 0 1 16 0ZM4 15v4h16v-4M8 19v3m8-3v3M1 13v5m22-5v5"/><path d="M8 8h.01M16 8h.01"/>'};
-const materialNames = new Set(["cast","sliders","palette","grid","shield","usb","refresh","info","stop","lock","sparkles","wave","monitor","camera","external","layers","check","file","code","wifi","play","sun","globe","folder","download","image","timer","box"]);
+const materialNames = new Set(["cast","sliders","palette","grid","shield","usb","refresh","info","stop","lock","sparkles","wave","monitor","camera","external","layers","check","file","code","wifi","play","sun","globe","folder","download","image","timer","box","menu","next","apple","android","down"]);
 const icons = Object.fromEntries([...materialNames].map(name => [name, 'icons/' + name + '.svg']));
 function icon(name) {
-  if (platformMarks[name]) {
-    return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + platformMarks[name] + '</svg>';
-  }
+
   const asset = materialNames.has(name) ? name : 'cast';
   return '<span class="icon material-icon" data-material-icon="' + asset +
     '" style="--material-icon:url(icons/' + asset + '.svg)" aria-hidden="true"></span>';
@@ -205,7 +202,7 @@ function updatePlatform(){
   $$('[data-platform]').forEach(b=>{b.classList.toggle('active',b.dataset.platform===settings.Platform);b.setAttribute('aria-pressed',String(b.dataset.platform===settings.Platform))});$$('[data-transport]').forEach(b=>{b.classList.toggle('active',b.dataset.transport===settings.Transport);b.setAttribute('aria-pressed',String(b.dataset.transport===settings.Transport))});
   $('#wireless-label').textContent=android?'Wi-Fi':t('AirPlay 无线','AirPlay');$('#device-area').classList.toggle('hidden',!android&&wireless);$('#airplay-area').classList.toggle('hidden',android||!wireless);$('#wireless-tools').classList.toggle('hidden',!android||!wireless);$$('.apple-only').forEach(el=>el.classList.toggle('hidden',android));$$('.android-feature').forEach(el=>{el.classList.toggle('unsupported',!android);el.querySelectorAll('input,select,button').forEach(c=>c.disabled=!android);if(el.tagName==='BUTTON')el.disabled=!android});
   $('#pair-jump').classList.toggle('hidden',!android || !wireless || state.connected || state.busy);
-  $('#pair-jump').textContent=t('无线配对与连接 ↓','Pair or connect over Wi-Fi ↓');
+  $('#pair-jump').innerHTML=icon('down')+t('无线配对与连接','Pair or connect over Wi-Fi');
   $('#connection-guide').textContent=android?t(wireless?'先在下方完成无线配对与连接，再选择设备。':'启用 USB 调试，并在设备上允许这台电脑。',wireless?'Pair and connect below, then choose your device.':'Enable USB debugging and authorize this computer on the device.'):t(wireless?'在同一局域网开启接收，再从设备的「屏幕镜像」中选择接收端。':'使用数据线连接并解锁设备，按提示选择「信任」。',wireless?'On the same network, start the receiver and select it in Screen Mirroring.':'Connect and unlock the device, then confirm Trust when prompted.');
   $('#resolution-preset').disabled=settings.NativeResolution;
   $('#custom-resolution').querySelectorAll('input').forEach(input => input.disabled = settings.NativeResolution);
