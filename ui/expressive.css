@@ -42,12 +42,12 @@ body[data-design=material] #page-home .workspace-grid {gap:12px;grid-template-co
 body[data-design=material] #page-home :is(.connect-card,.stage-card) {padding:20px;border-radius:28px}
 body[data-design=material] #page-home .connect-card {background:var(--surface-low)}
 body[data-design=material] #page-home :is(.cast-field,.field-area) {margin-top:16px}
-body[data-design=material] #page-home .segmented {border:0;border-radius:0;gap:3px;overflow:visible}
+body[data-design=material] #page-home .segmented {border:0;border-radius:24px;gap:0;background:var(--surface-high);overflow:visible}
 body[data-design=material] #page-home .segmented button {
-  background:var(--surface-high);color:var(--ink);border:0;border-radius:24px 6px 6px 24px;min-height:48px;padding-inline:8px
+  background:var(--surface-high);color:var(--ink);border:0;border-radius:24px 0 0 24px;min-height:48px;padding-inline:8px
 }
-body[data-design=material] #page-home .segmented button+button {border:0;border-radius:6px 24px 24px 6px}
-body[data-design=material] #page-home .segmented button.active {background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);border-radius:24px}
+body[data-design=material] #page-home .segmented button+button {border:0;border-radius:0 24px 24px 0}
+body[data-design=material] #page-home .segmented button.active {background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
 body[data-design=material] #page-home .segmented button:enabled:hover {box-shadow:inset 0 0 0 2px var(--accent)}
 body[data-design=material] #page-home #start {min-height:56px;font-size:16px;gap:8px;border-radius:30px}
 body[data-design=material] #page-home #start:active {border-radius:16px}

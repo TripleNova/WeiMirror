@@ -1,4 +1,4 @@
-# 构建 WeiMirror Studio 2.1.0
+# 构建 WeiMirror Studio 2.1.1
 
 ## 依赖
 
