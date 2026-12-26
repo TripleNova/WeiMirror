@@ -26,6 +26,20 @@ try{
   const missing=await page.evaluate(()=>[...document.querySelectorAll('[data-i18n]')].map(e=>e.dataset.i18n).filter(k=>!window.WeiMirrorUI.en[k]));
   assert.deepEqual(missing,[],'all visible UI strings have an English translation');checks++;
   const base=await page.evaluate(()=>window.WeiMirrorUI.settings);
+  await page.evaluate(base=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Design:'material',Language:'en',Motion:true},version:'2.1.0',androidAvailable:true,appleAvailable:true}}),base);
+  assert.ok(await page.locator('.nav-short').first().isVisible());
+  await page.click('#rail-toggle');
+  assert.equal(await page.getAttribute('#rail-toggle','aria-expanded'),'true');
+  await page.keyboard.press('Control+2');
+  assert.ok(await page.isVisible('#page-media'));
+  await page.keyboard.press('Control+1');
+  await page.click('#rail-toggle');
+  await page.evaluate(()=>window.WeiMirrorUI.receive({kind:'state',data:{busy:true}}));
+  await page.waitForFunction(()=>document.querySelector('.signal polygon').hasAttribute('points'),null,{timeout:2500});
+  assert.ok(await page.isVisible('.signal'));
+  await page.evaluate(()=>window.WeiMirrorUI.receive({kind:'state',data:{busy:false}}));
+  assert.ok(!await page.isVisible('.signal'));
+  checks+=5;
   const iconSources=JSON.parse(await fs.readFile(path.join(root,'icons','sources.json'),'utf8').then(text=>text.replace(/^\uFEFF/,'')));
   assert.equal(iconSources.filter(icon=>icon.source==='Figma Material 3 Design Kit').length,9);
   for(const entry of iconSources){
@@ -43,7 +57,7 @@ try{
   const surfaces={light:new Set(),dark:new Set()};
   assert.equal(await page.locator('button.design-choice').count(),designs.length,'all four designs are available');checks++;
   for(const design of designs)for(const language of ['zh-CN','en'])for(const dark of ['light','dark']){
-    await page.evaluate(({base,design,language,dark})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Language:language,ColorMode:dark,Design:design,DesignManuallySelected:false,Motion:false},version:'2.0.2',androidAvailable:true,appleAvailable:true,componentsReady:false}}),{base,design,language,dark});
+    await page.evaluate(({base,design,language,dark})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Language:language,ColorMode:dark,Design:design,DesignManuallySelected:false,Motion:false},version:'2.1.0',androidAvailable:true,appleAvailable:true,componentsReady:false}}),{base,design,language,dark});
     assert.equal(await page.locator('body').getAttribute('data-design'),design);
     assert.equal(await page.locator('body').getAttribute('data-dark'),String(dark==='dark'));
     assert.equal(await tile(design).getAttribute('aria-pressed'),'true');checks+=3;
@@ -224,7 +238,7 @@ try{
   await page.emulateMedia({reducedMotion:'reduce'});
   assert.ok(['none','0px'].includes(await preview.evaluate(el=>getComputedStyle(el).translate)),'reduced motion keeps the hovered preview stationary');checks++;
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.evaluate(({base})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Language:'en',Design:'material',ColorMode:'light'},version:'2.0.2',androidAvailable:true,appleAvailable:true,componentsReady:false}}),{base});
+  await page.evaluate(({base})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Language:'en',Design:'material',ColorMode:'light'},version:'2.1.0',androidAvailable:true,appleAvailable:true,componentsReady:false}}),{base});
   await page.locator('[data-route=media]').click();
   const resolution=page.locator('#resolution-preset');
   assert.equal(await resolution.count(),1,'resolution is a single preset control');checks++;
@@ -257,6 +271,10 @@ try{
   await page.locator('#start').click();
   assert.equal(await page.evaluate(()=>window.bridgeMessages.at(-1).action),'stop','stopping uses the explicit stop command');
   await page.evaluate(()=>window.WeiMirrorUI.receive({kind:'state',data:{connected:false,busy:false,listening:false,reconnecting:false}}));
+  await page.click('#pair-jump',{timeout:3000});
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'pair-address');
+  assert.ok(!(await page.textContent('#pair-jump')).includes('?'));
+  checks+=2;
   await page.locator('#pair-address').fill('host:99999');
   await page.locator('#pair-button').click();
   assert.equal(await page.locator('#pair-address').evaluate(e=>e===document.activeElement),true,'invalid pairing endpoints focus the field');
@@ -310,7 +328,7 @@ try{
     await page.setViewportSize({width,height:900});
     assert.ok(await page.locator('main').evaluate(el=>el.scrollWidth<=el.clientWidth+1),`component download controls fit ${width}px`);checks++;
   }
-  await page.evaluate(({base})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Platform:'apple'},version:'2.0.2',androidAvailable:true,appleAvailable:false,componentsReady:false}}),{base});
+  await page.evaluate(({base})=>window.WeiMirrorUI.receive({kind:'init',data:{settings:{...base,Platform:'apple'},version:'2.1.0',androidAvailable:true,appleAvailable:false,componentsReady:false}}),{base});
   assert.equal(await page.evaluate(()=>window.WeiMirrorUI.settings.Platform),'android');
   assert.ok(await page.locator('[data-platform=apple]').isDisabled());checks+=2;
   for(const width of [560,760,980,1440,1920]){

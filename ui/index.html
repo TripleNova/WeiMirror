@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>WeiMirror Studio</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="fluent.css"><link rel="stylesheet" href="windows10.css"><link rel="stylesheet" href="glass-refinements.css">
-<link rel="stylesheet" href="appearance-motion.css"><link rel="stylesheet" href="control-motion.css"><link rel="stylesheet" href="connection-motion.css"><link rel="stylesheet" href="media-settings.css"><link rel="stylesheet" href="cast-workspace.css"><link rel="stylesheet" href="material-workspace.css"></head>
+<link rel="stylesheet" href="appearance-motion.css"><link rel="stylesheet" href="control-motion.css"><link rel="stylesheet" href="connection-motion.css"><link rel="stylesheet" href="media-settings.css"><link rel="stylesheet" href="cast-workspace.css"><link rel="stylesheet" href="material-workspace.css"><link rel="stylesheet" href="expressive.css"></head>
 <body data-design="material">
 <div class="fluid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <svg class="filters" aria-hidden="true"><defs><filter id="liquid" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB"><feImage id="refraction-map" result="map" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <div class="app-shell">
 <aside class="sidebar panel">
-  <a class="brand" href="#home" aria-label="WeiMirror"><img src="icon.svg" alt=""><span>WeiMirror<small>STUDIO / 2.0</small></span></a>
+  <a class="brand" href="#home" aria-label="WeiMirror"><img src="icon.svg" alt=""><span>WeiMirror<small>STUDIO / 2.1</small></span></a>
+  <button id="rail-toggle" aria-controls="navigation" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h11M4 18h16"/></svg></button>
   <div class="nav-label" data-i18n="space">你的工作空间</div>
   <nav id="navigation" aria-label="Main navigation">
     <button class="nav-item active" data-route="home"><span data-icon="cast"></span><span data-i18n="workspace">投屏工作台</span><span class="nav-short" aria-hidden="true" data-i18n="navHome">投屏</span></button>
@@ -26,11 +27,12 @@
   <div class="workspace-grid">
     <article class="connect-card panel" aria-labelledby="connect-heading">
       <div class="cast-card-heading"><span data-icon="cast"></span><h2 id="connect-heading" data-i18n="connection">连接你的设备</h2></div>
-      <div class="cast-field"><span class="cast-label" id="cast-platform-label" data-i18n="castPlatform">设备平台</span><div class="platform segmented" role="group" aria-labelledby="cast-platform-label"><button type="button" data-platform="apple"><span data-icon="apple"></span>Apple</button><button type="button" data-platform="android"><span data-icon="android"></span>Android</button></div></div>
-      <div class="cast-field"><span class="cast-label" id="cast-transport-label" data-i18n="castTransport">连接方式</span><div class="transport segmented" role="group" aria-labelledby="cast-transport-label"><button type="button" data-transport="usb"><span data-icon="usb"></span><span data-i18n="usb">USB 数据线</span></button><button type="button" data-transport="wireless"><span data-icon="wifi"></span><span id="wireless-label">AirPlay 无线</span></button></div></div>
+      <div class="connection-options"><div class="cast-field"><span class="cast-label" id="cast-platform-label" data-i18n="castPlatform">设备平台</span><div class="platform segmented" role="group" aria-labelledby="cast-platform-label"><button type="button" data-platform="apple"><span data-icon="apple"></span>Apple</button><button type="button" data-platform="android"><span data-icon="android"></span>Android</button></div></div>
+      <div class="cast-field"><span class="cast-label" id="cast-transport-label" data-i18n="castTransport">连接方式</span><div class="transport segmented" role="group" aria-labelledby="cast-transport-label"><button type="button" data-transport="usb"><span data-icon="usb"></span><span data-i18n="usb">USB 数据线</span></button><button type="button" data-transport="wireless"><span data-icon="wifi"></span><span id="wireless-label">AirPlay 无线</span></button></div></div></div>
       <div class="field-area" id="device-area"><label for="devices" data-i18n="device">选择设备</label><div class="device-row"><select id="devices"><option value="" data-i18n="emptyDevices">等待设备连接</option></select><button class="icon-button outlined" data-action="refresh" data-icon="refresh" data-title="refresh" aria-label="Refresh devices"></button></div></div>
       <div class="field-area hidden" id="airplay-area"><label for="receiver-name" data-i18n="receiverName">接收端名称</label><input id="receiver-name" maxlength="50" spellcheck="false" aria-describedby="connection-guide"></div>
       <div class="connection-guide"><span data-icon="info"></span><p id="connection-guide"></p></div>
+      <button type="button" id="pair-jump" class="text-button hidden" aria-controls="wireless-tools"></button>
       <button class="primary-button start-button" data-action="start" id="start"><span data-icon="play"></span><span id="start-label">开始投屏</span></button>
     </article>
     <article class="stage-card panel" aria-labelledby="stage-title">
@@ -38,7 +40,7 @@
       <div class="cast-stage">
         <div class="device-scene" aria-hidden="true">
           <div class="phone"><div class="phone-island"></div></div>
-          <span class="cast-link"><span id="cast-link-icon" data-icon="usb"></span></span>
+          <span class="cast-link"><svg class="signal" viewBox="-1.12 -1.12 2.24 2.24" aria-hidden="true"><polygon/></svg><span id="cast-link-icon" data-icon="usb"></span></span>
           <div class="monitor"><div class="monitor-screen"><div class="screen-grid"></div></div><div class="monitor-foot"></div></div>
         </div>
         <div class="stage-bottom"><p id="status-text" aria-live="polite" data-i18n="readyStatus">连接设备，开始投屏。</p><output id="live-metrics" class="live-metrics" aria-live="off"></output></div>
@@ -76,7 +78,7 @@
 </section>
 <section class="page" id="page-appearance">
   <div class="page-heading"><div><h1 data-i18n="appearance">外观与配色</h1><p class="subtitle" data-i18n="appearanceSubtitle">选择界面风格、主题色和明暗模式。</p></div></div>
-  <article class="panel settings-card"><div class="section-title"><span data-icon="layers"></span><h2 data-i18n="designLanguage">设计语言</h2></div><div class="design-choices"><button class="design-choice" data-design="material"><div class="design-preview material-preview"><span></span><span></span><i></i></div><div><h3>Material 3</h3><p data-i18n="materialNote">清晰的层级、柔和的色调与圆润形状。</p></div><span class="choice-check" data-icon="check"></span></button><button type="button" class="design-choice" data-design="windows10">
+  <article class="panel settings-card"><div class="section-title"><span data-icon="layers"></span><h2 data-i18n="designLanguage">设计语言</h2></div><div class="design-choices"><button class="design-choice" data-design="material"><div class="design-preview material-preview"><span></span><span></span><i></i></div><div><h3>Material 3 Expressive</h3><p data-i18n="materialNote">清晰的层级、柔和的色调与圆润形状。</p></div><span class="choice-check" data-icon="check"></span></button><button type="button" class="design-choice" data-design="windows10">
       <div class="design-preview windows10-preview" aria-hidden="true"><span></span><span></span><i></i></div>
       <div><h3 data-i18n="windows10Design">Windows 10</h3><p data-i18n="windows10Note">平直边角、清晰分隔线与强调色。</p></div>
       <span class="choice-check" data-icon="check"></span>
@@ -113,7 +115,7 @@
 <section class="page" id="page-tools">
   <div class="page-heading"><div><h1 data-i18n="tools">工具与关于</h1><p class="subtitle" data-i18n="toolsSubtitle">记录、排查，或了解这个项目。</p></div></div>
   <div class="tools-grid"><button class="panel tool-card" data-action="latency"><span data-icon="timer"></span><h3 data-i18n="latencyTest">延迟测试页</h3><p data-i18n="latencyTestNote">导出计时器，比较设备与电脑的画面差值。</p><b>↗</b></button><button class="panel tool-card" data-action="exportLogs"><span data-icon="file"></span><h3 data-i18n="diagnostics">导出诊断日志</h3><p data-i18n="diagnosticsNote">包含接收与播放队列记录，便于定位声音积压。</p><b>↗</b></button><button class="panel tool-card" data-action="exportSource"><span data-icon="code"></span><h3 data-i18n="source">导出完整源码</h3><p data-i18n="sourceNote">桌面端、原生核心、构建脚本与许可证。</p><b>↗</b></button></div>
-  <article class="panel about-card"><img src="icon.svg" alt="WeiMirror"><div><h2>WeiMirror Studio</h2><p id="version"><span id="version-number">2.0.2</span> <span data-i18n="releaseEdition">正式版</span><span id="portable-version" class="hidden"> · <span data-i18n="portableEdition">便携版</span></span></p><p data-i18n="aboutNote">为 Android、iPhone 与 iPad 打造的本地投屏工作台。</p><div class="about-links"><button class="text-button" data-action="github">GitHub ↗</button><button class="text-button" data-action="agreement" data-i18n="agreement">用户协议</button><button class="text-button" data-action="license" data-i18n="openSourceLicense">开源许可证</button></div></div></article>
+  <article class="panel about-card"><img src="icon.svg" alt="WeiMirror"><div><h2>WeiMirror Studio</h2><p id="version"><span id="version-number">2.1.0</span> <span data-i18n="releaseEdition">正式版</span><span id="portable-version" class="hidden"> · <span data-i18n="portableEdition">便携版</span></span></p><p data-i18n="aboutNote">为 Android、iPhone 与 iPad 打造的本地投屏工作台。</p><div class="about-links"><button class="text-button" data-action="github">GitHub ↗</button><button class="text-button" data-action="agreement" data-i18n="agreement">用户协议</button><button class="text-button" data-action="license" data-i18n="openSourceLicense">开源许可证</button></div></div></article>
   <p class="legal-note" data-i18n="legalNote">GPL-3.0-only · scrcpy 与 Material Color Utilities 各自保留其许可证。Android、Apple 与 AirPlay 名称归其权利人所有，本项目为独立项目。</p>
 </section>
 </main><footer class="app-footer"><span><i></i><span id="footer-status" data-i18n="readyStatus">连接设备，开始投屏。</span></span><span id="footer-mode">APPLE / USB</span></footer>

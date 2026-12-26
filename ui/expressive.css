@@ -1,0 +1,100 @@
+/* WeiMirror · Material 3 Expressive. Rail and button metrics from M3E Canvas lib/tokens.ts. */
+#rail-toggle,.signal {display:none}
+.connection-options {display:contents}
+body[data-design=material] {
+  --accent:var(--md-sys-color-primary);
+  --tonal:var(--md-sys-color-secondary-container);
+  --ink:var(--md-sys-color-on-surface);
+  --sheet:var(--md-sys-color-surface);
+  --land:var(--md-sys-color-primary-container);
+  --mountain:var(--md-sys-color-tertiary);
+  --m3-space:16px;
+}
+body[data-design=material] .app-shell {grid-template-columns:96px minmax(0,1fr);background:var(--surface-low)}
+body[data-design=material].rail-open .app-shell {grid-template-columns:220px minmax(0,1fr)}
+body[data-design=material] .sidebar.panel {background:transparent;padding:16px 8px;overflow-y:auto}
+body[data-design=material] .brand {margin:0 auto 16px;justify-content:center;padding:0;min-height:44px}
+body[data-design=material] .brand img {width:40px;height:40px}
+body[data-design=material]:not(.rail-open) :is(.brand>span,.nav-item>[data-i18n]:not(.nav-short)) {display:none}
+body[data-design=material]:not(.rail-open) .nav-item {
+  flex-direction:column;justify-content:center;gap:6px;padding:8px 2px;
+  color:var(--ink);background:none;border-radius:16px
+}
+body[data-design=material]:not(.rail-open) #navigation .nav-short {display:block;font-size:12px;line-height:16px}
+body[data-design=material]:not(.rail-open) .nav-item:before {
+  content:"";position:absolute;inset:4px auto auto 50%;width:56px;height:32px;
+  transform:translateX(-50%);border-radius:20px;background:transparent
+}
+body[data-design=material]:not(.rail-open) .nav-item:hover:before {background:var(--surface-high)}
+body[data-design=material]:not(.rail-open) .nav-item.active:before {background:var(--tonal)}
+body[data-design=material] .nav-item>.icon {position:relative}
+body[data-design=material] .nav-item.active>.icon {color:var(--md-sys-color-on-secondary-container)}
+@media(min-width:1040px){
+  body[data-design=material] #rail-toggle {display:grid;place-items:center;align-self:center;width:44px;height:44px;border-radius:50%;margin:0 auto 16px;background:var(--surface-high);color:var(--ink)}
+  body[data-design=material] #rail-toggle:hover {background:var(--tonal)}
+}
+body[data-design=material] .topbar {background:transparent;padding:0 24px;height:60px}
+body[data-design=material] main {background:var(--sheet);border-radius:32px 0 0 32px;padding:24px 28px}
+body[data-design=material] .page-heading {margin-bottom:20px}
+body[data-design=material] h1 {font-size:clamp(26px,2.5vw,36px);font-weight:550}
+body[data-design=material] #page-home .subtitle {display:none}
+body[data-design=material] #page-home .workspace-grid {gap:12px;grid-template-columns:minmax(312px,0.85fr) minmax(340px,1.35fr)}
+body[data-design=material] #page-home :is(.connect-card,.stage-card) {padding:20px;border-radius:28px}
+body[data-design=material] #page-home .connect-card {background:var(--surface-low)}
+body[data-design=material] #page-home :is(.cast-field,.field-area) {margin-top:16px}
+body[data-design=material] #page-home .segmented {border:0;border-radius:0;gap:3px;overflow:visible}
+body[data-design=material] #page-home .segmented button {
+  background:var(--surface-high);color:var(--ink);border:0;border-radius:24px 6px 6px 24px;min-height:48px;padding-inline:8px
+}
+body[data-design=material] #page-home .segmented button+button {border:0;border-radius:6px 24px 24px 6px}
+body[data-design=material] #page-home .segmented button.active {background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);border-radius:24px}
+body[data-design=material] #page-home .segmented button:enabled:hover {box-shadow:inset 0 0 0 2px var(--accent)}
+body[data-design=material] #page-home #start {min-height:56px;font-size:16px;gap:8px;border-radius:30px}
+body[data-design=material] #page-home #start:active {border-radius:16px}
+body[data-design=material] #page-home .stage-card {background:color-mix(in srgb,var(--land) 43%,var(--sheet))}
+body[data-design=material] #page-home .cast-stage {
+  border:none;border-radius:20px;background:transparent;
+  --cast-shared-image:radial-gradient(circle at 68% 25%,var(--md-sys-color-tertiary-container) 0 10%,transparent 10.6%),
+    radial-gradient(ellipse 90% 62% at 14% 105%,var(--accent) 0 99%,transparent 100%),
+    radial-gradient(ellipse 90% 70% at 100% 111%,var(--mountain) 0 99%,transparent 100%),
+    linear-gradient(155deg,var(--sheet),var(--land));
+}
+body[data-design=material] #page-home .device-scene {gap:clamp(6px,1.2cqi,18px);width:100%}
+body[data-design=material] #page-home .cast-link {color:var(--accent);position:relative}
+body[data-design=material] #page-home .stage-card:is([data-session-state=busy],[data-session-state=reconnecting]) .signal {display:block;width:32px;height:32px;fill:currentColor}
+body[data-design=material] #page-home .stage-card:is([data-session-state=busy],[data-session-state=reconnecting]) #cast-link-icon {display:none}
+body[data-design=material] #page-home .session-tools {display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+body[data-design=material] #page-home .session-tools button {border-radius:24px;background:var(--sheet);min-height:44px;padding:0 16px}
+body[data-design=material] #page-home .summary-grid {gap:3px;margin-top:12px}
+body[data-design=material] #page-home .summary-card {border:none;background:var(--surface-low);border-radius:6px}
+body[data-design=material] #page-home .summary-card:first-child {border-radius:24px 6px 6px 24px}
+body[data-design=material] #page-home .summary-card:last-child {border-radius:6px 24px 24px 6px}
+body[data-design=material] #page-home .summary-card:hover {background:var(--tonal)}
+body[data-design=material] .settings-columns {gap:12px}
+body[data-design=material] .settings-card .setting-row {background:var(--sheet);border:0;margin-top:3px;padding:14px 16px;border-radius:8px}
+body[data-design=material] .settings-card .setting-row:hover {background:var(--surface-high)}
+body[data-design=material] .design-choice {border-radius:22px}
+body[data-design=material] .design-choice.active {background:var(--land)}
+body[data-design=material] .media-jumps {gap:4px}
+body[data-design=material] .media-jumps button {border-radius:22px;min-height:44px}
+@container cast-page (max-width:700px){
+  body[data-design=material] #page-home .workspace-grid {grid-template-columns:minmax(0,1fr)}
+  body[data-design=material] #page-home .summary-grid {grid-template-columns:1fr}
+  body[data-design=material] #page-home .summary-grid .summary-card {border-radius:12px}
+}
+@media(max-width:760px){
+  body[data-design=material] .app-shell {grid-template-columns:76px minmax(0,1fr)}
+  body[data-design=material] main {padding:16px}
+  body[data-design=material] #page-home :is(.connect-card,.stage-card) {padding:16px}
+}
+#pair-jump {align-self:flex-start;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+body[data-design=material] #page-home .device-scene .monitor {width:clamp(114px,22cqi,248px)}
+body[data-design=material] #page-home .device-scene .phone {width:clamp(36px,6.6cqi,73px)}
+body[data-design=material] #page-home .wireless-tools {margin-top:12px;background:var(--surface-low)}
+body[data-design=material] #page-home .pair-grid {background:var(--sheet);padding:16px;border-radius:16px}
+body[data-design=material] #page-home .pair-grid button {min-height:44px}
+body[data-design=material] #page-home .summary-card strong {font-size:14px}
+@media(max-height:620px){
+  body[data-design=material] #navigation .nav-item {min-height:52px;padding-block:5px}
+  body[data-design=material] .brand {margin-bottom:6px}
+}

@@ -1,3 +1,4 @@
+import {LoadingAnimator, morphedShape} from './vendor/m3e-shapes.js';
 import {argbFromHex,hexFromArgb,themeFromSourceColor,applyTheme,QuantizerCelebi,Score} from './vendor/material/index.js';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -25,6 +26,54 @@ const bridge=window.chrome?.webview;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const forcedColors = matchMedia('(forced-colors: active)');
 let interfaceAnimations = [];
+const rail = $('#rail-toggle');
+const desktop = matchMedia('(min-width: 1040px)');
+let expanded = false;
+function syncRail() {
+  const open = desktop.matches && expanded;
+  document.body.classList.toggle('rail-open', open);
+  rail.setAttribute('aria-expanded', String(open));
+  rail.title = open ? t('收起导航','Collapse navigation') : t('展开导航','Expand navigation');
+  rail.setAttribute('aria-label',rail.title);
+  $$('[data-route]').forEach((button,i) => {
+    button.title = button.querySelector('[data-i18n]').textContent + '  Ctrl+' + (i+1);
+    button.setAttribute('aria-keyshortcuts','Control+'+(i+1));
+  });
+}
+$('#pair-jump').onclick = () => {
+  $('#wireless-tools').scrollIntoView({block:'nearest'});
+  $('#pair-address').focus();
+};
+rail.onclick = () => { expanded = !expanded; syncRail(); };
+desktop.addEventListener('change', syncRail);
+document.addEventListener('keydown', event => {
+  if (!event.ctrlKey || event.altKey || event.shiftKey || event.metaKey || !/^[1-5]$/.test(event.key)) return;
+  event.preventDefault();
+  const button = $$('[data-route]')[Number(event.key)-1];
+  button.click();
+  button.focus();
+});
+const signal = $('.signal polygon');
+let frame = 0;
+function syncSignal() {
+  const phase = $('.stage-card').dataset.sessionState;
+  const active = route === 'home' && settings.Design === 'material' && ['busy','reconnecting'].includes(phase);
+  if (!active || !motionEnabled()) {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (active) signal.setAttribute('points',morphedShape(1).join(' '));
+    return;
+  }
+  if (frame) return;
+  const animator = new LoadingAnimator();
+  function draw(ts) {
+    animator.update(ts);
+    signal.setAttribute('points',morphedShape(animator.morph).map(([x,y])=>x.toFixed(3)+','+y.toFixed(3)).join(' '));
+    signal.setAttribute('transform','rotate('+animator.rotation+')');
+    frame = requestAnimationFrame(draw);
+  }
+  frame = requestAnimationFrame(draw);
+}
 function motionEnabled() {
   return settings.Motion && hostVisible && !document.hidden && !reducedMotion.matches && !forcedColors.matches;
 }
@@ -33,6 +82,8 @@ function cancelInterfaceAnimations() {
   interfaceAnimations = [];
 }
 function syncMotion() {
+  syncSignal();
+  syncRail();
   document.body.classList.toggle('paused', !hostVisible || document.hidden);
   if (!motionEnabled()) {
     cancelInterfaceAnimations();
@@ -81,6 +132,7 @@ function navigate(next) {
     }
   }
   route = next;
+  syncSignal();
   $$('.page').forEach(page => page.classList.toggle('active', page.id === 'page-' + route));
   $$('[data-route]').forEach(button => {
     const active = button === nextButton;
@@ -110,7 +162,7 @@ function applyLanguage(){document.documentElement.lang=settings.Language;
     button.title = label;
   });$$('[data-i18n]').forEach(el=>el.textContent=tr(el.dataset.i18n));$('#language').innerHTML=(settings.Language==='en'?'简中':'EN')+icon('globe');$$('[data-route]').forEach(button=>{
     const name = tr({home:'workspace',media:'media',appearance:'appearance',components:'components',tools:'tools'}[button.dataset.route]);
-    button.title = name;
+    button.title = name + '  Ctrl+' + (Array.from(button.parentElement.children).indexOf(button)+1);
     button.setAttribute('aria-label',name);
   });$$('[data-title=refresh]').forEach(b=>b.title=t('刷新设备','Refresh devices'));$('#theme-quick').title=t('切换明暗模式','Toggle light and dark');$('#scrcpy-status').textContent=capabilities.androidAvailable?t('● 官方组件已集成','● Official components included'):t('○ 组件缺失，请重新解压完整包','○ Components missing. Extract the complete package.');navigate(route);updatePlatform();updateSummary();renderDevices();updateState()}
 function isDark(){return settings.ColorMode==='dark'||(settings.ColorMode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)}
@@ -152,6 +204,8 @@ function updatePlatform(){
   const android=settings.Platform==='android',wireless=settings.Transport==='wireless'; if(!android && settings.Fps>60){settings.Fps=60;document.querySelector('#fps').value=60} document.querySelectorAll('#fps option').forEach(option=>option.disabled=!android&&Number(option.value)>60);
   $$('[data-platform]').forEach(b=>{b.classList.toggle('active',b.dataset.platform===settings.Platform);b.setAttribute('aria-pressed',String(b.dataset.platform===settings.Platform))});$$('[data-transport]').forEach(b=>{b.classList.toggle('active',b.dataset.transport===settings.Transport);b.setAttribute('aria-pressed',String(b.dataset.transport===settings.Transport))});
   $('#wireless-label').textContent=android?'Wi-Fi':t('AirPlay 无线','AirPlay');$('#device-area').classList.toggle('hidden',!android&&wireless);$('#airplay-area').classList.toggle('hidden',android||!wireless);$('#wireless-tools').classList.toggle('hidden',!android||!wireless);$$('.apple-only').forEach(el=>el.classList.toggle('hidden',android));$$('.android-feature').forEach(el=>{el.classList.toggle('unsupported',!android);el.querySelectorAll('input,select,button').forEach(c=>c.disabled=!android);if(el.tagName==='BUTTON')el.disabled=!android});
+  $('#pair-jump').classList.toggle('hidden',!android || !wireless || state.connected || state.busy);
+  $('#pair-jump').textContent=t('无线配对与连接 ↓','Pair or connect over Wi-Fi ↓');
   $('#connection-guide').textContent=android?t(wireless?'先在下方完成无线配对与连接，再选择设备。':'启用 USB 调试，并在设备上允许这台电脑。',wireless?'Pair and connect below, then choose your device.':'Enable USB debugging and authorize this computer on the device.'):t(wireless?'在同一局域网开启接收，再从设备的「屏幕镜像」中选择接收端。':'使用数据线连接并解锁设备，按提示选择「信任」。',wireless?'On the same network, start the receiver and select it in Screen Mirroring.':'Connect and unlock the device, then confirm Trust when prompted.');
   $('#resolution-preset').disabled=settings.NativeResolution;
   $('#custom-resolution').querySelectorAll('input').forEach(input => input.disabled = settings.NativeResolution);
@@ -166,6 +220,7 @@ function updateState(){
   const stage=$('.stage-card');
   const sessionState=state.connected?'connected':state.reconnecting?'reconnecting':state.listening?'listening':state.busy?'busy':'idle';
   if(stage.dataset.sessionState!==sessionState) stage.dataset.sessionState=sessionState;
+  syncSignal();
   const intent = primaryIntent();
   const start = $('#start');
   start.dataset.intent = intent;

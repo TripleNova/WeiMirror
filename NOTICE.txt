@@ -30,3 +30,47 @@ https://github.com/RayrenSX/iPhoneMirror/blob/v1.8.3/third_party/airplay-server/
 
 本地 UX 修改使用 Material 3 图标。9 个 SVG 从用户的 Figma M3 Design Kit 导出，另外 19 个使用 Google 官方 Material Symbols Outlined。完整来源、固定提交和 SHA-256 见 ui/icons/sources.json，Apache-2.0 许可见 ui/icons/LICENSE。
 
+
+
+WeiMirror uses M3E Canvas shapes (TypeScript types removed) and rail/button dimensions.
+https://github.com/lnkiai/m3e-canvas/tree/05619efc47e53e11476cd6b8869db42e50ae8f43
+MIT License
+
+Copyright (c) 2026 lnkiai
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+M3E Canvas
+
+This product contains code ported from material-components-android
+(Apache License 2.0):
+  Copyright (C) 2024 The Android Open Source Project
+  https://github.com/material-components/material-components-android
+
+  LoadingIndicatorAnimatorDelegate.java -> lib/shapes.ts (LoadingAnimator, Spring)
+  LoadingIndicatorDrawingDelegate.java  -> lib/shapes.ts (shape sampling)
+
+The port follows the TypeScript adaptation in
+https://github.com/Aler1x/m3-loading-indicator (Apache License 2.0,
+Copyright 2026 Alerix).
+
+This product contains SVG shape path data from Material Design assets:
+  Copyright (C) 2024 Google LLC
+  https://m3.material.io/components/loading-indicator
+
